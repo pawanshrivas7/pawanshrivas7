@@ -26,4 +26,16 @@ Hey, I'm Pawan Shrivas <br><br>💻 Software Engineer | Full-Stack Developer<br>
   </a>
 </p>
 
+
+## 🐍 GitHub Contribution Snake
+
+<p align="center">
+  <img
+    src="https://raw.githubusercontent.com/pawanshrivas7/pawanshrivas7/output/github-contribution-grid-snake-dark.svg"
+    alt="Animated GitHub Contribution Snake"
+    width="100%"
+  />
+</p>
+
+
 <!-- Proudly created with GPRM ( https://gprm.itsvg.in ) -->
