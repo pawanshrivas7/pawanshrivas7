@@ -1,174 +1,99 @@
-
-<!-- ========== HEADER ========== -->
+ 
+<!-- ================= PREMIUM HEADER ================= -->
 
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,50:1d4ed8,100:06b6d4&height=200&section=header&text=Pawan%20Shrivas&fontSize=48&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Software%20Developer%20%7C%20Problem%20Solver&descAlignY=58&descSize=18" width="100%" />
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=0:0B1020,45:14213D,100:2563EB&height=220&section=header&text=PAWAN%20SHRIVAS&fontSize=55&fontColor=FFFFFF&fontAlignY=43&desc=SOFTWARE%20DEVELOPER%20%7C%20PROBLEM%20SOLVER%20%7C%20BUILDER&descSize=15&descAlignY=65&descColor=C7D2FE" />
 
-<a href="https://git.io/typing-svg">
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1000&color=38BDF8&center=true&vCenter=true&width=600&lines=Building+Ideas+Into+Software;C%2B%2B+%7C+DSA+%7C+Full+Stack;Learning+Every+Day;Turning+Problems+Into+Solutions" alt="Typing SVG" />
+<br/>
+
+<a href="https://readme-typing-svg.demolab.com">
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=19&duration=2800&pause=900&color=60A5FA&center=true&vCenter=true&width=650&lines=Building+ideas+into+real+products.;Turning+complex+problems+into+simple+solutions.;Learning%2C+building%2C+and+improving+every+day.;Consistency+%3E+Motivation." alt="Typing SVG" />
 </a>
 
-<p>
-  <img src="https://komarev.com/ghpvc/?username=pawanshrivas7&style=for-the-badge&color=blue" />
-  <img src="https://img.shields.io/github/followers/pawanshrivas7?style=for-the-badge&color=blue" />
-</p>
+<br/><br/>
+
+<a href="https://github.com/pawanshrivas7">
+  <img src="https://komarev.com/ghpvc/?username=pawanshrivas7&style=for-the-badge&color=2563EB&label=PROFILE+VIEWS" />
+</a>
+<a href="https://github.com/pawanshrivas7?tab=followers">
+  <img src="https://img.shields.io/github/followers/pawanshrivas7?style=for-the-badge&color=1D4ED8&label=FOLLOWERS" />
+</a>
 
 </div>
 
 ---
 
-<!-- ========== ABOUT ME ========== -->
-
 ## 👨‍💻 About Me
 
-Hello! I'm **Pawan Shrivas**, a software developer passionate about building useful applications and solving challenging problems.
+I'm Pawan Shrivas — a developer passionate about building useful software, solving challenging problems, and continuously improving my engineering skills.
 
-- 💻 Focused on **C++, Data Structures & Algorithms**.
-- 🌐 Interested in **Full-Stack Web Development**.
-- 🤖 Exploring **AI-powered applications**.
-- 🧩 Practicing problem-solving through LeetCode.
-- 🚀 Building projects and improving my development skills.
-- 🎯 Believe in consistency, clean code, and continuous learning.
+- 💻 Focused on software development and problem-solving.
+- 🧠 Practicing Data Structures & Algorithms using C++.
+- 🚀 Interested in building practical, user-focused applications.
+- 🔍 Exploring AI-powered solutions and modern web technologies.
+- 📈 Maintaining consistency through daily learning and coding.
+- 🎯 Working towards becoming a strong software engineer.
 
-> "Great software is built one problem, one idea, and one improvement at a time."
+**My philosophy:** Write clean code, understand the problem, build with purpose, and never stop learning.
 
 ---
 
-<!-- ========== TECH STACK ========== -->
+## 🛠️ Tech Stack
 
-## ⚡ Tech Stack
+**Languages**
 
-### Programming Languages
 <p>
-<img src="https://skillicons.dev/icons?i=cpp,js,python&theme=dark" />
+<img src="https://skillicons.dev/icons?i=cpp,python,js&theme=dark" />
 </p>
 
-### Frontend Development
+**Web Development**
+
 <p>
 <img src="https://skillicons.dev/icons?i=html,css,react,tailwind&theme=dark" />
 </p>
 
-### Tools & Platforms
+**Tools & Platforms**
+
 <p>
 <img src="https://skillicons.dev/icons?i=git,github,vscode,vercel&theme=dark" />
 </p>
 
 ---
 
-<!-- ========== PROJECTS ========== -->
-
 ## 🚀 Featured Projects
 
-<table>
-<tr>
-<td width="50%">
-<h3 align="center">📚 StudyVerse</h3>
-<p align="center">
-A collaborative project developed during HackIndia – 13th Protocol AI Hackathon 2026.
-<br/><br/>
-<a href="https://github.com/RajGahoi/studyverse">
-<img src="https://img.shields.io/badge/VIEW_PROJECT-2563EB?style=for-the-badge&logo=github&logoColor=white" />
-</a>
-</p>
-</td>
+### 📚 StudyVerse
+A collaborative study-focused project built to support students with useful learning resources.
 
-<td width="50%">
-<h3 align="center">📄 Lecture2PDF AI</h3>
-<p align="center">
-A Chrome extension concept that converts lecture videos into organized, study-ready PDFs using slide-change detection.
-<br/><br/>
-<span>AI • Chrome Extension • Automation</span>
-</p>
-</td>
-</tr>
+[View Repository](https://github.com/RajGahoi/studyverse)
 
-<tr>
-<td colspan="2" align="center">
-<h3>🧩 LeetCode Solutions</h3>
-A collection of coding problem solutions, primarily written in C++.
-<br/><br/>
-<a href="https://github.com/pawanshrivas7/Leetcode">
-<img src="https://img.shields.io/badge/EXPLORE_SOLUTIONS-orange?style=for-the-badge&logo=leetcode&logoColor=white" />
-</a>
-</td>
-</tr>
-</table>
+### 🎥 Lecture2PDF AI
+An AI-powered Chrome extension concept that turns lecture videos into organized, study-ready PDFs by detecting slide changes and avoiding duplicate captures.
+
+### 💡 LeetCode Solutions
+A collection of coding problems and solutions focused on improving problem-solving skills using C++.
+
+[View Repository](https://github.com/pawanshrivas7/Leetcode)
 
 ---
 
-<!-- ========== GITHUB STATS ========== -->
-
-## 📊 GitHub Statistics
-
-<div align="center">
-
-<img width="49%" src="https://github-readme-stats.vercel.app/api?username=pawanshrivas7&show_icons=true&theme=tokyonight&hide_border=true&rank_icon=github" />
-
-<img width="49%" src="https://github-readme-streak-stats.herokuapp.com/?user=pawanshrivas7&theme=tokyonight&hide_border=true" />
-
-<img width="50%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=pawanshrivas7&layout=compact&theme=tokyonight&hide_border=true" />
-
-</div>
-
----
-
-## 🏆 LeetCode Journey
+## 🧠 Problem Solving
 
 <div align="center">
 
 <a href="https://leetcode.com/u/Pawan_Shrivas/">
-<img src="https://leetcard.jacoblin.cool/Pawan_Shrivas?theme=dark&font=Baloo&ext=heatmap" width="70%" />
+  <img src="https://leetcard.jacoblin.cool/Pawan_Shrivas?theme=dark&font=JetBrains%20Mono&ext=heatmap" width="95%" alt="LeetCode Stats"/>
 </a>
 
-**100 Days of Consistency. One Problem at a Time.**
+<br/><br/>
 
 <a href="https://leetcode.com/u/Pawan_Shrivas/">
-<img src="https://img.shields.io/badge/LeetCode-Visit%20Profile-FFA116?style=for-the-badge&logo=leetcode&logoColor=white" />
+  <img src="https://img.shields.io/badge/LeetCode-FFA116?style=for-the-badge&logo=leetcode&logoColor=black" />
 </a>
 
 </div>
 
 ---
 
-## 🐍 Contribution Snake
-
-<div align="center">
-
-<img src="https://raw.githubusercontent.com/pawanshrivas7/pawanshrivas7/output/github-contribution-grid-snake-dark.svg" width="100%" alt="GitHub Contribution Snake" />
-
-</div>
-
----
-
-## 🤝 Connect With Me
-
-<div align="center">
-
-<a href="https://www.linkedin.com/in/pawan-shrivas-61ab44383">
-<img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" />
-</a>
-
-<a href="mailto:pawanshrivas2006@gmail.com">
-<img src="https://img.shields.io/badge/Gmail-Contact-EA4335?style=for-the-badge&logo=gmail&logoColor=white" />
-</a>
-
-<a href="https://www.instagram.com/pawan_shrivas_7">
-<img src="https://img.shields.io/badge/Instagram-Follow-E4405F?style=for-the-badge&logo=instagram&logoColor=white" />
-</a>
-
-<a href="https://x.com/PawanShriv48782">
-<img src="https://img.shields.io/badge/X-Follow-black?style=for-the-badge&logo=x&logoColor=white" />
-</a>
-
-</div>
-
----
-
-<div align="center">
-
-### 💡 Code. Learn. Build. Repeat.
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:06b6d4,50:1d4ed8,100:0f172a&height=100&section=footer" width="100%" />
-
-</div>
+## 📊 GitHub
