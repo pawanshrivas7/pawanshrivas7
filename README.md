@@ -70,24 +70,6 @@ Hi, I'm **Pawan Shrivas**, a software engineering student who loves building thi
 
 ---
 
-## 🚀 Featured Projects
-
-<div align="center">
-
-<a href="https://github.com/pawanshrivas7/AI-Powered-Chrome-Extension-For-Automatic-Lecture-PDF-Generation">
-  <img src="https://github-readme-stats.vercel.app/api/pinned/?username=pawanshrivas7&repo=AI-Powered-Chrome-Extension-For-Automatic-Lecture-PDF-Generation&theme=radical&hide_border=true" alt="Lecture PDF extension"/>
-</a>
-<a href="https://github.com/pawanshrivas7/Leetcode">
-  <img src="https://github-readme-stats.vercel.app/api/pinned/?username=pawanshrivas7&repo=Leetcode&theme=radical&hide_border=true" alt="Leetcode solutions"/>
-</a>
-
-</div>
-
-- **AI Chrome Extension for Lecture PDFs**: extracts lecture slides automatically using a brightness-grid algorithm and Otsu's method, and generates a PDF.
-- **LeetCode Solutions**: solved problems in C++ with clean, optimized approaches.
-
----
-
 ## 🧠 LeetCode Journey
 
 <div align="center">
@@ -115,7 +97,11 @@ Hi, I'm **Pawan Shrivas**, a software engineering student who loves building thi
 
 <div align="center">
 
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=pawanshrivas7&bg_color=0d1117&color=f472b6&line=a855f7&point=ffffff&area=true&area_color=7c3aed&hide_border=true" alt="activity graph"/>
+<img src="https://ghchart.rshah.org/ec4899/pawanshrivas7" alt="Contribution calendar" width="100%"/>
+
+<br/><br/>
+
+<img src="https://github-readme-activity-graph.vercel.app/graph?username=pawanshrivas7&bg_color=0d1117&color=f472b6&line=a855f7&point=ffffff&area=true&area_color=7c3aed&hide_border=true" alt="activity graph" width="100%"/>
 
 </div>
 
