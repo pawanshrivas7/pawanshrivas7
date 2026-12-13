@@ -26,6 +26,16 @@
 
 </div>
 
+<h2 align="center">🤖 AI Learning Map</h2>
+
+<div align="center">
+
+<img src="./assets/ai-map.svg" width="100%" alt="AI learning map"/>
+
+<sub>Topics I'm exploring and building toward.</sub>
+
+</div>
+
 
 ## 👨‍💻 About Me
 
@@ -65,16 +75,6 @@ Hi, I'm **Pawan Shrivas**, a software engineering student who loves building thi
 </div>
 
 ---
-
-<h2 align="center">🤖 AI Learning Map</h2>
-
-<div align="center">
-
-<img src="./assets/ai-map.svg" width="100%" alt="AI learning map"/>
-
-<sub>Topics I'm exploring and building toward.</sub>
-
-</div>
 
 ## 🧠 Engineering Fundamentals I'm Building
 
