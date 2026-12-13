@@ -18,6 +18,16 @@
 
 ---
 
+<div align="center"><img src="./assets/divider.svg" width="100%" alt=""/></div>
+
+<h2 align="center">📌 Engineering Snapshot</h2>
+
+<div align="center">
+
+<img src="./assets/snapshot.svg" width="100%" alt="Engineering snapshot: LeetCode stats, featured project, skills and availability"/>
+
+</div>
+
 ## 👨‍💻 About Me
 
 Hi, I'm **Pawan Shrivas**, a software engineering student who loves building things with code and solving problems with logic.
