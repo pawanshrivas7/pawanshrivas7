@@ -135,3 +135,13 @@ Hi, I'm **Pawan Shrivas**, a software engineering student who loves building thi
 <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=12,20,24&height=140&section=footer&text=Thanks%20for%20visiting&fontSize=26&fontColor=ffffff&animation=twinkling&fontAlignY=70" width="100%" alt="footer"/>
 
 </div>
+
+<h2 align="center">🤖 AI Learning Map</h2>
+
+<div align="center">
+
+<img src="./assets/ai-map.svg" width="100%" alt="AI learning map"/>
+
+<sub>Topics I'm exploring and building toward.</sub>
+
+</div>
