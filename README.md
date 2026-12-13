@@ -18,23 +18,7 @@
 
 ---
 
-<h2 align="center">📌 Engineering Snapshot</h2>
-
-<div align="center">
-
-<img src="./assets/snapshot.svg" width="100%" alt="Engineering snapshot: LeetCode stats, featured project, skills and availability"/>
-
-</div>
-
-<h2 align="center">🤖 AI Learning Map</h2>
-
-<div align="center">
-
-<img src="./assets/ai-map.svg" width="100%" alt="AI learning map"/>
-
-<sub>Topics I'm exploring and building toward.</sub>
-
-</div>
+<img src="https://raw.githubusercontent.com/pawanshrivas7/pawanshrivas7/main/assets/snapshot.svg?v=2" width="100%" alt="Engineering snapshot: LeetCode stats, featured project, skills and availability"/>
 
 
 ## 👨‍💻 About Me
