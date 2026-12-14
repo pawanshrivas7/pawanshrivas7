@@ -20,7 +20,7 @@
 
 <img src="https://raw.githubusercontent.com/pawanshrivas7/pawanshrivas7/main/assets/snapshot.svg?v=2" width="100%" alt="Engineering snapshot: LeetCode stats, featured project, skills and availability"/>
 
-<h2 align="center">🤖 AI Learning Map</h2>
+<h2 align="center"> AI Learning Map</h2>
 
 <div align="center">
 
