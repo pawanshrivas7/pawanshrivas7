@@ -133,8 +133,37 @@ Hi, I'm **Pawan Shrivas**, a software engineering student who loves building thi
 
 <div align="center">
 
-[![GitHub](https://img.shields.io/badge/GitHub-pawanshrivas7-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/pawanshrivas7)
-[![LeetCode](https://img.shields.io/badge/LeetCode-Profile-FFA116?style=for-the-badge&logo=leetcode&logoColor=black)](https://leetcode.com/u/Pawan_Shrivas/)
+**Open to Software Engineer roles and internships.** The fastest way to reach me is email or LinkedIn.
+
+<br/>
+
+**📬 Contact**
+
+<a href="mailto:pawanshrivas2006@gmail.com"><img src="https://img.shields.io/badge/Gmail-Email_Me-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Gmail"/></a>
+<a href="https://www.linkedin.com/in/pawan-shrivas-61ab44383/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
+
+**💻 Coding profiles**
+
+<a href="https://github.com/pawanshrivas7"><img src="https://img.shields.io/badge/GitHub-pawanshrivas7-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
+<a href="https://leetcode.com/u/Pawan_Shrivas/"><img src="https://img.shields.io/badge/LeetCode-Pawan__Shrivas-FFA116?style=for-the-badge&logo=leetcode&logoColor=black" alt="LeetCode"/></a>
+
+**🌐 Social**
+
+<a href="https://x.com/PawanShriv48782"><img src="https://img.shields.io/badge/X-Follow-000000?style=for-the-badge&logo=x&logoColor=white" alt="X"/></a>
+<a href="https://instagram.com/pawan_shrivas_7"><img src="https://img.shields.io/badge/Instagram-Follow-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram"/></a>
+
+<br/><br/>
+
+| At a glance | Details |
+|:--|:--|
+| 🎯 **Looking for** | Software Engineer, SDE Intern, Full-Stack, AI projects |
+| 🛠️ **Strengths** | C++, DSA, Python, JavaScript, React |
+| 🎓 **Education** | KCC Institute of Technology and Management |
+| 📍 **Location** | India |
+| 📧 **Email** | pawanshrivas2006@gmail.com |
+| 💬 **Best way to reach me** | Email or LinkedIn |
+
+<br/>
 
 ### Thanks for visiting my profile!
 
