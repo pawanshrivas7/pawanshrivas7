@@ -109,11 +109,7 @@ Hi, I'm **Pawan Shrivas**, a software engineering student who loves building thi
 
 <div align="center">
 
-<img src="https://ghchart.rshah.org/ec4899/pawanshrivas7" alt="Contribution calendar" width="100%"/>
-
-<br/><br/>
-
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=pawanshrivas7&bg_color=0d1117&color=f472b6&line=a855f7&point=ffffff&area=true&area_color=7c3aed&hide_border=true" alt="activity graph" width="100%"/>
+<img src="./assets/contributions.svg" width="100%" alt="Contribution activity"/>
 
 </div>
 
