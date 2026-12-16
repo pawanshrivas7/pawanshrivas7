@@ -95,8 +95,9 @@ Hi, I'm **Pawan Shrivas**, a software engineering student who loves building thi
 ## 📊 GitHub Statistics
 
 <div align="center">
+  
+<img height="180" src="https://github-readme-stats.vercel.app/api?username=pawanshrivas7&show_icons=true&theme=radical&hide_border=true&border_radius=16" alt="stats"/>
 
-<img height="180" src="https://github-readme-stats.vercel.app/api?username=pawanshrivas7&show_icons=true&theme=radical&hide_border=true&include_all_commits=true" alt="stats"/>
 <img height="180" src="https://github-readme-stats.vercel.app/api/top-langs/?username=pawanshrivas7&layout=compact&theme=radical&hide_border=true&langs_count=8" alt="top languages"/>
 
 <img src="https://streak-stats.demolab.com?user=pawanshrivas7&theme=radical&hide_border=true" alt="streak"/>
