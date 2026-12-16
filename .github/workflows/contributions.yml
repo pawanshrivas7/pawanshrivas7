@@ -1,148 +1,221 @@
-name: Update Contribution Graph
+name: Update GitHub Stats Card
 
 on:
   schedule:
-    - cron: "0 */12 * * *"
+    - cron: "30 */12 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  graph:
+  stats:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
 
-      - name: Generate contribution graph
+      - name: Generate stats card
         env:
           LOGIN: ${{ github.repository_owner }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python3 - <<'PY'
-          import json, os, urllib.request
-          from datetime import date
+          import json, math, os, urllib.request
 
           LOGIN = os.environ["LOGIN"]
           TOKEN = os.environ["GH_TOKEN"]
 
-          QUERY = """query($login:String!){user(login:$login){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}}}"""
+          Q_BASE = """query($login:String!){user(login:$login){createdAt followers{totalCount} repositories(ownerAffiliation:OWNER,isFork:false,privacy:PUBLIC,first:100){totalCount nodes{stargazerCount languages(first:8,orderBy:{field:SIZE,direction:DESC}){edges{size node{name color}}}}}}}"""
+          Q_PR = """query($login:String!){user(login:$login){pullRequests{totalCount} issues{totalCount}}}"""
+          Q_CON = """query($login:String!){user(login:$login){contributionsCollection{totalCommitContributions totalPullRequestContributions totalPullRequestReviewContributions totalIssueContributions}}}"""
 
-          def fetch():
+          def gql(query):
               req = urllib.request.Request(
                   "https://api.github.com/graphql",
-                  data=json.dumps({"query": QUERY, "variables": {"login": LOGIN}}).encode(),
-                  headers={"Authorization": "bearer " + TOKEN, "Content-Type": "application/json", "User-Agent": "contrib-graph"},
+                  data=json.dumps({"query": query, "variables": {"login": LOGIN}}).encode(),
+                  headers={"Authorization": "bearer " + TOKEN, "Content-Type": "application/json", "User-Agent": "stats-card"},
               )
-              res = json.load(urllib.request.urlopen(req))
-              if "errors" in res:
-                  raise SystemExit(res["errors"])
-              cal = res["data"]["user"]["contributionsCollection"]["contributionCalendar"]
-              return cal["totalContributions"], cal["weeks"]
+              try:
+                  res = json.load(urllib.request.urlopen(req))
+              except Exception as e:
+                  print("REQUEST FAILED:", repr(e))
+                  return None
+              if res.get("errors") or not res.get("data") or not res["data"].get("user"):
+                  print("API ERROR:", json.dumps(res.get("errors"))[:600])
+                  return None
+              return res["data"]["user"]
 
-          def render(total, weeks):
-              days = [d for w in weeks for d in w["contributionDays"]]
-              counts = sorted(d["contributionCount"] for d in days if d["contributionCount"] > 0)
-              def q(p):
-                  return counts[int(len(counts) * p)] if counts else 1
-              q1, q2, q3 = q(0.25), q(0.5), q(0.75)
-              palette = ["#1a1230", "#4c1d95", "#7c3aed", "#c084fc", "#f472b6"]
-              def level(c):
-                  if c == 0:
-                      return 0
-                  return 1 + (c > q1) + (c > q2) + (c > q3)
+          def fetch():
+              base = gql(Q_BASE)
+              if base is None:
+                  raise SystemExit("Could not load basic profile data. See the message above.")
+              pr = gql(Q_PR)
+              con = gql(Q_CON)
+              base["pullRequests"] = pr["pullRequests"] if pr else None
+              base["issues"] = pr["issues"] if pr else None
+              base["contributionsCollection"] = con["contributionsCollection"] if con else None
+              return base
 
-              # streaks
-              longest = run = 0
-              for d in days:
-                  run = run + 1 if d["contributionCount"] > 0 else 0
-                  longest = max(longest, run)
-              cur = 0
-              i = len(days) - 1
-              if i >= 0 and days[i]["contributionCount"] == 0:
-                  i -= 1
-              while i >= 0 and days[i]["contributionCount"] > 0:
-                  cur += 1
-                  i -= 1
-              best = max(days, key=lambda d: d["contributionCount"])
-              best_txt = date.fromisoformat(best["date"]).strftime("%b %d")
+          def fmt(v):
+              return f"{v:,}" if isinstance(v, int) else "-"
 
-              W, H, left, top, pitch, cs = 920, 330, 64, 128, 15, 12
-              cells, months = [], []
-              last_month = None
-              for c, w in enumerate(weeks):
-                  wd = w["contributionDays"]
-                  if not wd:
-                      continue
-                  x = left + c * pitch
-                  dt = date.fromisoformat(wd[0]["date"])
-                  if dt.month != last_month and (c == 0 or dt.day <= 7):
-                      months.append(f'<text x="{x}" y="{top - 10}" class="mono" font-size="11" fill="#7c6fa8">{dt.strftime("%b")}</text>')
-                      last_month = dt.month
-                  for d in wd:
-                      r = date.fromisoformat(d["date"]).weekday()   # Mon=0
-                      r = (r + 1) % 7                                # Sun=0 like GitHub
-                      lv = level(d["contributionCount"])
-                      cells.append(
-                          f'<rect class="c" x="{x}" y="{top + r * pitch}" width="{cs}" height="{cs}" rx="3" '
-                          f'fill="{palette[lv]}" style="animation-delay:{c * 0.015:.2f}s"/>')
-              daylabels = "".join(
-                  f'<text x="{left - 10}" y="{top + r * pitch + 10}" text-anchor="end" class="mono" font-size="10.5" fill="#7c6fa8">{n}</text>'
-                  for r, n in ((1, "Mon"), (3, "Wed"), (5, "Fri")))
-              legend = "".join(
-                  f'<rect x="{736 + i * 17}" y="32" width="12" height="12" rx="3" fill="{c}"/>' for i, c in enumerate(palette))
-              stats = [
-                  (str(total), "TOTAL CONTRIBUTIONS", "#f472b6"),
-                  (f'{best["contributionCount"]}', f"BEST DAY ({best_txt})", "#c084fc"),
-                  (f"{longest} days", "LONGEST STREAK", "#2dd4bf"),
-                  (f"{cur} days", "CURRENT STREAK", "#fbbf24"),
+          def esc(t):
+              return str(t).replace("&", "&amp;").replace("<", "&lt;")
+
+          def render(u):
+              repos = u["repositories"]["nodes"]
+              stars = sum(r["stargazerCount"] for r in repos)
+              cc = u["contributionsCollection"] or {"totalCommitContributions": None, "totalPullRequestContributions": None, "totalPullRequestReviewContributions": None, "totalIssueContributions": None}
+              tiles = [
+                  (u["repositories"]["totalCount"], "Public repositories", "#2dd4bf", "repo"),
+                  (stars, "Stars earned", "#fbbf24", "star"),
+                  (u["followers"]["totalCount"], "Followers", "#f472b6", "people"),
+                  (u["pullRequests"]["totalCount"] if u["pullRequests"] else None, "Pull requests", "#a78bfa", "pr"),
+                  (u["issues"]["totalCount"] if u["issues"] else None, "Issues opened", "#22d3ee", "issue"),
+                  (cc["totalCommitContributions"], "Commits this year", "#34d399", "commit"),
               ]
-              st = "".join(
-                  f'<g transform="translate({32 + i * 224},270)"><text class="sans" font-size="24" font-weight="800" fill="{col}">{v}</text>'
-                  f'<text y="20" class="mono" font-size="10.5" letter-spacing="1.8" fill="#8b7fb8">{lab}</text></g>'
-                  for i, (v, lab, col) in enumerate(stats))
 
-              return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">
+              def icon(kind, col):
+                  g = f'<g fill="none" stroke="{col}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  if kind == "repo":
+                      g += '<path d="M5 3h12a2 2 0 0 1 2 2v15H7a2 2 0 0 1-2-2z"/><line x1="9" y1="8" x2="15" y2="8"/>'
+                  elif kind == "star":
+                      g += '<polygon points="12,2.5 14.9,8.8 21.5,9.5 16.6,14 18,20.7 12,17.3 6,20.7 7.4,14 2.5,9.5 9.1,8.8"/>'
+                  elif kind == "people":
+                      g += '<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6"/><circle cx="17.5" cy="9" r="2.5"/>'
+                  elif kind == "pr":
+                      g += '<circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="17" r="2.5"/><line x1="6" y1="7.5" x2="6" y2="16.5"/><path d="M18 14.5V9a3 3 0 0 0-3-3h-3"/>'
+                  elif kind == "issue":
+                      g += '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="1.2" fill="%s"/>' % col
+                  else:
+                      g += '<line x1="2" y1="12" x2="8" y2="12"/><line x1="16" y1="12" x2="22" y2="12"/><circle cx="12" cy="12" r="4"/>'
+                  return g + "</g>"
+
+              tile_svg = []
+              for i, (val, label, col, ic) in enumerate(tiles):
+                  x = 40 + (i % 3) * 205
+                  y = 104 + (i // 3) * 118
+                  d = i * 0.12
+                  tile_svg.append(
+                      f'<g class="fi" style="animation-delay:{d:.2f}s">'
+                      f'<rect x="{x}" y="{y}" width="190" height="104" rx="14" fill="#0f1730" stroke="#222f55"/>'
+                      f'<line x1="{x + 16}" y1="{y}" x2="{x + 174}" y2="{y}" stroke="{col}" stroke-width="3" stroke-linecap="round"/>'
+                      f'<g transform="translate({x + 148},{y + 18})">{icon(ic, col)}</g>'
+                      f'<text x="{x + 18}" y="{y + 58}" class="sans" font-size="38" font-weight="800" fill="#ffffff">{fmt(val)}</text>'
+                      f'<text x="{x + 18}" y="{y + 84}" class="sans" font-size="13.5" fill="#8fa0c0">{label}</text></g>')
+
+              # donut
+              parts = [("Commits", cc["totalCommitContributions"], "#2dd4bf"),
+                       ("Pull requests", cc["totalPullRequestContributions"], "#fbbf24"),
+                       ("Code review", cc["totalPullRequestReviewContributions"], "#f472b6"),
+                       ("Issues", cc["totalIssueContributions"], "#a78bfa")]
+              parts = [(n, (v or 0), c) for n, v, c in parts]
+              total = sum(p[1] for p in parts)
+              cx, cy, r = 734, 226, 44
+              circ = 2 * math.pi * r
+              donut = [f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#161d3a" stroke-width="16"/>']
+              legend = []
+              off = 0.0
+              for i, (name, v, col) in enumerate(parts):
+                  frac = v / total if total else 0
+                  if frac > 0:
+                      donut.append(
+                          f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{col}" stroke-width="16" '
+                          f'stroke-dasharray="{frac * circ:.2f} {circ:.2f}" stroke-dashoffset="{-off:.2f}" transform="rotate(-90 {cx} {cy})"/>')
+                  off += frac * circ
+                  ly = 182 + i * 30
+                  legend.append(f'<circle cx="806" cy="{ly - 4}" r="5" fill="{col}"/>'
+                                f'<text x="818" y="{ly}" class="sans" font-size="13" fill="#e5ecff">{name} <tspan font-weight="800" fill="{col}">{round(frac * 100)}%</tspan></text>')
+              donut_center = (f'<text x="{cx}" y="{cy + 6}" text-anchor="middle" class="sans" font-size="20" font-weight="800" fill="#ffffff">{fmt(total) if u["contributionsCollection"] else "-"}</text>'
+                              f'<text x="{cx}" y="{cy + 22}" text-anchor="middle" class="mono" font-size="8.5" letter-spacing="1" fill="#8b7fb8">THIS YEAR</text>')
+
+              # languages
+              lang = {}
+              for rp in repos:
+                  for e in rp["languages"]["edges"]:
+                      n = e["node"]
+                      cur = lang.setdefault(n["name"], [0, n.get("color") or "#8b5cf6"])
+                      cur[0] += e["size"]
+              tot = sum(v[0] for v in lang.values())
+              top = sorted(lang.items(), key=lambda kv: -kv[1][0])[:6]
+              bx, bw, by = 40, 920, 392
+              langbar, leg = [], []
+              if tot:
+                  x = bx
+                  for i, (name, (size, col)) in enumerate(top):
+                      w = bw * size / tot
+                      langbar.append(f'<rect x="{x:.1f}" y="{by}" width="0" height="16" fill="{col}"><animate attributeName="width" from="0" to="{w:.1f}" dur="1.2s" fill="freeze"/></rect>')
+                      x += w
+                      lx = 40 + (i % 3) * 307
+                      ly = by + 46 + (i // 3) * 24
+                      leg.append(f'<circle cx="{lx + 5}" cy="{ly - 4}" r="5" fill="{col}"/>'
+                                 f'<text x="{lx + 18}" y="{ly}" class="sans" font-size="14" fill="#e5ecff">{esc(name)} <tspan font-weight="800" fill="{col}">{size / tot * 100:.1f}%</tspan></text>')
+              else:
+                  leg.append(f'<text x="40" y="{by + 40}" class="sans" font-size="14" fill="#8fa0c0">No language data yet. Push some code!</text>')
+
+              joined = u["createdAt"][:4]
+              return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="1000" height="500">
             <defs>
-              <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a0513"/><stop offset="1" stop-color="#150a2b"/></linearGradient>
+              <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#060a18"/><stop offset="1" stop-color="#0d1530"/></linearGradient>
               <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f472b6"/><stop offset="0.5" stop-color="#a855f7"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
-              <clipPath id="r"><rect width="{W}" height="{H}" rx="20"/></clipPath>
+              <clipPath id="r"><rect width="1000" height="500" rx="22"/></clipPath>
+              <clipPath id="pill"><rect x="{bx}" y="{by}" width="{bw}" height="16" rx="8"/></clipPath>
             </defs>
             <style>
               .sans{{font-family:'Segoe UI',Helvetica,Arial,sans-serif}}
               .mono{{font-family:Consolas,'SFMono-Regular','Courier New',monospace}}
-              .c{{opacity:0;animation:i .45s ease forwards}}
-              @keyframes i{{to{{opacity:1}}}}
+              .fi{{opacity:0;animation:fi .6s ease forwards}}
+              @keyframes fi{{from{{opacity:0;transform:translateY(10px)}}to{{opacity:1;transform:translateY(0)}}}}
             </style>
             <g clip-path="url(#r)">
-              <rect width="{W}" height="{H}" fill="url(#bg)"/>
-              <text x="32" y="46" class="sans" font-size="24" font-weight="800" fill="#ffffff">Contribution Activity</text>
-              <text x="32" y="70" class="sans" font-size="14" fill="#a78bfa">{total} contributions in the last year</text>
-              <text x="724" y="43" text-anchor="end" class="mono" font-size="11" fill="#7c6fa8">Less</text>
-              {legend}
-              <text x="828" y="43" class="mono" font-size="11" fill="#7c6fa8">More</text>
-              {"".join(months)}
-              {daylabels}
-              {"".join(cells)}
-              <line x1="32" y1="252" x2="{W - 32}" y2="252" stroke="#2a1f4d"/>
-              {st}
+              <rect width="1000" height="500" fill="url(#bg)"/>
+              <circle cx="900" cy="60" r="220" fill="#f472b6" fill-opacity=".07"/>
+              <circle cx="80" cy="470" r="240" fill="#2dd4bf" fill-opacity=".06"/>
+              <circle cx="66" cy="52" r="24" fill="#1a0b2e" stroke="url(#bd)" stroke-width="2"/>
+              <text x="66" y="59" text-anchor="middle" class="sans" font-size="18" font-weight="800" fill="#ffffff">PS</text>
+              <text x="104" y="50" class="sans" font-size="26" font-weight="800" fill="#ffffff">GitHub Statistics</text>
+              <text x="104" y="72" class="sans" font-size="14" fill="#a78bfa">@{esc(LOGIN)} · on GitHub since {joined} · public data, updated automatically</text>
+
+              {"".join(tile_svg)}
+
+              <g class="fi" style="animation-delay:.7s">
+                <rect x="670" y="104" width="290" height="222" rx="14" fill="#0f1730" stroke="#222f55"/>
+                <line x1="686" y1="104" x2="944" y2="104" stroke="#f472b6" stroke-width="3" stroke-linecap="round"/>
+                <text x="690" y="132" class="mono" font-size="10.5" letter-spacing="2.2" fill="#f472b6">CONTRIBUTION MIX</text>
+                {"".join(donut)}
+                {donut_center}
+                {"".join(legend)}
+              </g>
+
+              <g class="fi" style="animation-delay:.9s">
+                <rect x="20" y="344" width="960" height="136" rx="14" fill="#0f1730" stroke="#222f55"/>
+                <text x="40" y="374" class="mono" font-size="10.5" letter-spacing="2.2" fill="#2dd4bf">TOP LANGUAGES</text>
+              </g>
+              <rect x="{bx}" y="{by}" width="{bw}" height="16" rx="8" fill="#161d3a"/>
+              <g clip-path="url(#pill)">{"".join(langbar)}</g>
+              {"".join(leg)}
             </g>
-            <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="19" fill="none" stroke="url(#bd)" stroke-opacity=".55" stroke-width="1.5"/>
+            <rect x="1" y="1" width="998" height="498" rx="21" fill="none" stroke="url(#bd)" stroke-opacity=".5" stroke-width="1.5"/>
           </svg>
           '''
 
-          total, weeks = fetch()
+          user = fetch()
           os.makedirs("assets", exist_ok=True)
-          with open("assets/contributions.svg", "w", encoding="utf-8") as f:
-              f.write(render(total, weeks))
-          print("ok", total)
+          with open("assets/github-stats.svg", "w", encoding="utf-8") as f:
+              f.write(render(user))
+          print("ok")
           PY
 
-      - name: Commit graph
+      - name: Commit stats card
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/contributions.svg
-          git diff --staged --quiet || git commit -m "Update contribution graph"
-          git push
+          git add assets/github-stats.svg
+          if git diff --staged --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Update GitHub stats card"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
