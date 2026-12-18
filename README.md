@@ -134,26 +134,44 @@ Hi, I'm **Pawan Shrivas**, a software engineering student who loves building thi
 
 <div align="center">
 
-**Open to Software Engineer roles and internships.** The fastest way to reach me is email or LinkedIn.
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&duration=3000&pause=1000&color=F472B6&center=true&vCenter=true&width=760&lines=Open+to+Software+Engineer+roles+%26+internships;Let%27s+build+something+together;Fastest+way+to+reach+me%3A+Email+or+LinkedIn" alt="Open to Software Engineer roles and internships"/>
+
+<br/><br/>
+
+**📬 &nbsp;CONTACT**
+
+<a href="mailto:pawanshrivas2006@gmail.com"><img src="https://img.shields.io/badge/Gmail-pawanshrivas2006%40gmail.com-D14836?style=for-the-badge&logo=gmail&logoColor=white&labelColor=1a0b2e" alt="Gmail"/></a>
+<a href="https://www.linkedin.com/in/pawan-shrivas-61ab44383/"><img src="https://img.shields.io/badge/LinkedIn-pawan--shrivas--61ab44383-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=1a0b2e" alt="LinkedIn"/></a>
 
 <br/>
 
-**📬 Contact**
+**💻 &nbsp;CODING PROFILES**
 
-<a href="mailto:pawanshrivas2006@gmail.com"><img src="https://img.shields.io/badge/Gmail-Email_Me-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Gmail"/></a>
-<a href="https://www.linkedin.com/in/pawan-shrivas-61ab44383/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
+<a href="https://github.com/pawanshrivas7"><img src="https://img.shields.io/badge/GitHub-pawanshrivas7-8B5CF6?style=for-the-badge&logo=github&logoColor=white&labelColor=1a0b2e" alt="GitHub"/></a>
+<a href="https://leetcode.com/u/Pawan_Shrivas/"><img src="https://img.shields.io/badge/LeetCode-Pawan__Shrivas-FFA116?style=for-the-badge&logo=leetcode&logoColor=white&labelColor=1a0b2e" alt="LeetCode"/></a>
 
-**💻 Coding profiles**
+<br/>
 
-<a href="https://github.com/pawanshrivas7"><img src="https://img.shields.io/badge/GitHub-pawanshrivas7-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
-<a href="https://leetcode.com/u/Pawan_Shrivas/"><img src="https://img.shields.io/badge/LeetCode-Pawan__Shrivas-FFA116?style=for-the-badge&logo=leetcode&logoColor=black" alt="LeetCode"/></a>
+**🌐 &nbsp;SOCIAL**
 
-**🌐 Social**
-
-<a href="https://x.com/PawanShriv48782"><img src="https://img.shields.io/badge/X-Follow-000000?style=for-the-badge&logo=x&logoColor=white" alt="X"/></a>
-<a href="https://instagram.com/pawan_shrivas_7"><img src="https://img.shields.io/badge/Instagram-Follow-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram"/></a>
+<a href="https://x.com/PawanShriv48782"><img src="https://img.shields.io/badge/X-%40PawanShriv48782-1DA1F2?style=for-the-badge&logo=x&logoColor=white&labelColor=1a0b2e" alt="X"/></a>
+<a href="https://instagram.com/pawan_shrivas_7"><img src="https://img.shields.io/badge/Instagram-%40pawan__shrivas__7-E4405F?style=for-the-badge&logo=instagram&logoColor=white&labelColor=1a0b2e" alt="Instagram"/></a>
 
 <br/><br/>
+
+| 🎯 Looking for | 🛠️ Strengths | 🎓 Education | 📍 Location |
+|:---:|:---:|:---:|:---:|
+| Software Engineer · SDE Intern · Full-Stack · AI | C++ · DSA · Python · JavaScript · React | KCC Institute of Technology and Management | India |
+
+<br/>
+
+**Recruiters:** the fastest way to reach me is **email or LinkedIn**. I'm open to Software Engineer roles and internships.
+
+<br/>
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=12,20,24&height=140&section=footer&text=Thanks%20for%20visiting&fontSize=26&fontColor=ffffff&animation=twinkling&fontAlignY=70" width="100%" alt="footer"/>
+
+</div>
 
 | At a glance | Details |
 |:--|:--|
