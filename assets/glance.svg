@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 250" width="1200" height="250">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f3f0ff"/></linearGradient>
+    <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ec4899"/><stop offset="0.5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#06b6d4"/></linearGradient>
+    <linearGradient id="t1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d9488"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient>
+    <linearGradient id="t2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d97706"/><stop offset="1" stop-color="#fbbf24"/></linearGradient>
+    <linearGradient id="t3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#db2777"/><stop offset="1" stop-color="#f472b6"/></linearGradient>
+    <linearGradient id="t4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d28d9"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1" fill="#6366f1" fill-opacity=".10"/></pattern>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#6366f1" flood-opacity=".14"/></filter>
+    <clipPath id="r"><rect width="1200" height="250" rx="24"/></clipPath>
+  </defs>
+  <style>
+    .sans{font-family:'Segoe UI',Helvetica,Arial,sans-serif}
+    .mono{font-family:Consolas,'SFMono-Regular','Courier New',monospace}
+    .fi{opacity:0;animation:fi .7s ease forwards}
+    @keyframes fi{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    .bob{animation:b 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+    @keyframes b{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+  </style>
+
+  <g clip-path="url(#r)">
+    <rect width="1200" height="250" fill="url(#bg)"/>
+    <rect width="1200" height="250" fill="url(#dots)"/>
+
+    <text x="600" y="44" text-anchor="middle" class="mono" font-size="13" font-weight="700" letter-spacing="5" fill="#db2777">QUICK FACTS FOR RECRUITERS</text>
+    <rect x="560" y="56" width="80" height="3" rx="1.5" fill="url(#bd)"/>
+
+    <!-- card 1 -->
+    <g class="fi" style="animation-delay:.1s">
+      <rect x="40" y="82" width="262" height="140" rx="18" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+      <line x1="58" y1="82" x2="284" y2="82" stroke="#0d9488" stroke-width="3" stroke-linecap="round"/>
+      <g class="bob"><rect x="60" y="102" width="52" height="52" rx="15" fill="url(#t1)"/>
+        <g transform="translate(86,128)" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"><circle r="13"/><circle r="7"/><circle r="1.6" fill="#ffffff"/></g></g>
+      <text x="124" y="122" class="mono" font-size="12" font-weight="800" letter-spacing="2.4" fill="#0d9488">LOOKING FOR</text>
+      <text x="124" y="146" class="sans" font-size="17.5" font-weight="800" fill="#0f172a">Software Engineer</text>
+      <text x="62" y="186" class="sans" font-size="15.5" font-weight="600" fill="#475569">SDE Intern · Full-Stack · AI</text>
+      <text x="62" y="208" class="sans" font-size="13" fill="#94a3b8">Roles and internships</text>
+    </g>
+
+    <!-- card 2 -->
+    <g class="fi" style="animation-delay:.25s">
+      <rect x="322" y="82" width="262" height="140" rx="18" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+      <line x1="340" y1="82" x2="566" y2="82" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+      <g class="bob" style="animation-delay:-.6s"><rect x="342" y="102" width="52" height="52" rx="15" fill="url(#t2)"/>
+        <g transform="translate(368,128)" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="-6,-9 -15,0 -6,9"/><polyline points="6,-9 15,0 6,9"/><line x1="2" y1="-12" x2="-2" y2="12"/></g></g>
+      <text x="406" y="122" class="mono" font-size="12" font-weight="800" letter-spacing="2.4" fill="#d97706">STRENGTHS</text>
+      <text x="406" y="146" class="sans" font-size="19" font-weight="800" fill="#0f172a">C++ and DSA</text>
+      <text x="344" y="186" class="sans" font-size="15.5" font-weight="600" fill="#475569">Python · JavaScript · React</text>
+      <text x="344" y="208" class="sans" font-size="13" fill="#94a3b8">Problem solving and web</text>
+    </g>
+
+    <!-- card 3 -->
+    <g class="fi" style="animation-delay:.4s">
+      <rect x="604" y="82" width="262" height="140" rx="18" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+      <line x1="622" y1="82" x2="848" y2="82" stroke="#db2777" stroke-width="3" stroke-linecap="round"/>
+      <g class="bob" style="animation-delay:-1.2s"><rect x="624" y="102" width="52" height="52" rx="15" fill="url(#t3)"/>
+        <g transform="translate(650,128)" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="0,-12 16,-4 0,4 -16,-4"/><path d="M-9 0 V7 C-5 11 5 11 9 7 V0"/><line x1="16" y1="-4" x2="16" y2="8"/></g></g>
+      <text x="688" y="122" class="mono" font-size="12" font-weight="800" letter-spacing="2.4" fill="#db2777">EDUCATION</text>
+      <text x="688" y="146" class="sans" font-size="19" font-weight="800" fill="#0f172a">KCC Institute</text>
+      <text x="626" y="186" class="sans" font-size="14.5" font-weight="600" fill="#475569">of Technology and Management</text>
+      <text x="626" y="208" class="sans" font-size="13" fill="#94a3b8">Software engineering student</text>
+    </g>
+
+    <!-- card 4 -->
+    <g class="fi" style="animation-delay:.55s">
+      <rect x="886" y="82" width="274" height="140" rx="18" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+      <line x1="904" y1="82" x2="1142" y2="82" stroke="#7c3aed" stroke-width="3" stroke-linecap="round"/>
+      <g class="bob" style="animation-delay:-1.8s"><rect x="906" y="102" width="52" height="52" rx="15" fill="url(#t4)"/>
+        <g transform="translate(932,128)" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M0 14 C-10 4 -12 -2 -12 -6 A12 12 0 0 1 12 -6 C12 -2 10 4 0 14 Z"/><circle cx="0" cy="-6" r="4"/></g></g>
+      <text x="970" y="122" class="mono" font-size="12" font-weight="800" letter-spacing="2.4" fill="#7c3aed">LOCATION</text>
+      <text x="970" y="146" class="sans" font-size="19" font-weight="800" fill="#0f172a">India</text>
+      <text x="908" y="186" class="sans" font-size="15.5" font-weight="600" fill="#475569">Open to roles and internships</text>
+      <text x="908" y="208" class="sans" font-size="13" fill="#94a3b8">Email or LinkedIn is fastest</text>
+    </g>
+  </g>
+  <rect x="1" y="1" width="1198" height="248" rx="23" fill="none" stroke="url(#bd)" stroke-opacity=".6" stroke-width="1.5"/>
+</svg>
