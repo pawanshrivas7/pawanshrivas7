@@ -148,13 +148,6 @@ Hi, I'm **Pawan Shrivas**, a software engineering student who loves building thi
 
 <br/><br/>
 
-<img src="https://capsule-render.vercel.app/api?
- <img src="./assets/glance.svg?v=1" width="100%" alt="Quick facts for recruiters: looking for, strengths, education and location"/>
-
-<br/><br/> 
-  type=waving&color=gradient&customColorList=12,20,24&height=140&section=footer&text=Thanks%20for%20visiting&fontSize=26&fontColor=ffffff&animation=twinkling&fontAlignY=70" width="100%" alt="footer"/>
-
-</div>
 
 
 
