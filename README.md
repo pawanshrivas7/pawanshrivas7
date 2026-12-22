@@ -145,7 +145,6 @@ Hi, I'm **Pawan Shrivas**, a software engineering student who loves building thi
 <a href="https://leetcode.com/u/Pawan_Shrivas/"><img src="./assets/link-leetcode.svg?v=2" width="32%" alt="LeetCode"/></a>
 <a href="https://x.com/PawanShriv48782"><img src="./assets/link-x.svg?v=2" width="32%" alt="X"/></a>
 <a href="https://instagram.com/pawan_shrivas_7"><img src="./assets/link-instagram.svg?v=2" width="32%" alt="Instagram"/></a>
-
 <br/><br/>
 <div align="center">
 
