@@ -148,6 +148,16 @@ Hi, I'm **Pawan Shrivas**, a software engineering student who loves building thi
 
 <br/><br/>
 
+<div align="center">
+
+<img src="./assets/glance.svg?v=1" width="100%" alt="Quick facts for recruiters: looking for, strengths, education and location"/>
+
+<br/><br/>
+
+<img src="./assets/thanks.svg?v=1" width="100%" alt="Thanks for visiting"/>
+
+</div>
+
 
 
 
